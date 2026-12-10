@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Built at the Hackathon</title>
+<meta name="description" content="You built it. Now share it. Make your card from the Claude Community × Nova Hackathon, Madrid, December 11 to 13.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://claude-hackathon-card.vercel.app/built/">
+<meta property="og:title" content="I Built at the Hackathon">
+<meta property="og:description" content="You built it. Now share it. Make your card from the Claude Community × Nova Hackathon.">
+<meta property="og:image" content="https://claude-hackathon-card.vercel.app/built/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://claude-hackathon-card.vercel.app/built/og.png">
+<link rel="icon" href="../assets/claude-spark-orange.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Edition #2, after the event: winners and everyone who built. Same system as the participant card (/). */
+  @font-face{font-family:"Anthropic Serif Display";src:url(../assets/fonts/AnthropicSerifDisplay-Light-Static.otf) format("opentype");font-weight:100 900;font-display:block}
+  @font-face{font-family:"Anthropic Sans Display";src:url(../assets/fonts/AnthropicSansDisplay-Semibold-Static.otf) format("opentype");font-weight:100 900;font-display:block}
+  :root{
+    --bg:#FAF9F5; --paper:#FAF9F5; --ink:#141413; --muted:rgba(20,20,19,.68); --line:rgba(20,20,19,.16);
+    --clay:#D97757; --focus:#141413;
+    --serif:"Anthropic Serif Display",Georgia,serif; --sans:"Anthropic Sans Display",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-weight:300;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1140px;margin:0 auto;padding:28px 16px 64px}
+  .logos{display:flex;align-items:center;gap:32px;flex-wrap:wrap;margin-bottom:40px}
+  .logos img{display:block;width:auto}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .terminal{font-size:15px;letter-spacing:.02em;margin:0 0 16px;line-height:1.45}
+  .terminal b{color:var(--clay);font-weight:500}
+  .cursor{display:inline-block;width:.6em;border-bottom:2px solid var(--ink);animation:blink 1s steps(1) infinite;transform:translateY(-3px)}
+  @keyframes blink{50%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.cursor{animation:none}}
+  h1{font-family:var(--serif);font-weight:300;font-size:clamp(34px,5.4vw,56px);line-height:1.08;margin:0 0 14px;letter-spacing:-.01em}
+  .lede{margin:0;color:var(--muted);font-size:19px;max-width:640px}
+  .choose{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px;max-width:720px}
+  .choice{font-family:var(--sans);font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:18px 16px;border-radius:12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-align:left;line-height:1.3}
+  .choice small{display:block;font-family:var(--serif);font-weight:300;text-transform:none;letter-spacing:0;font-size:15px;color:var(--muted);margin-top:4px}
+  .choice[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+  .choice[aria-pressed=true] small{color:rgba(250,249,245,.75)}
+  @media (max-width:560px){.choose{grid-template-columns:1fr}}
+  .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"form preview" "post preview";gap:24px 32px;align-items:start;margin-top:28px}
+  .form{grid-area:form}.post{grid-area:post}.preview{grid-area:preview;position:sticky;top:20px}
+  @media (max-width:880px){.grid{grid-template-columns:1fr;grid-template-areas:"form" "preview" "post"}.preview{position:static}.logos{margin-bottom:24px;gap:20px;flex-wrap:nowrap;zoom:.72}}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .block+.block{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+  .step{font-family:var(--sans);font-size:12px;color:var(--ink);letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px}
+  h2{font-family:var(--serif);font-weight:300;font-size:24px;margin:0 0 12px}
+  label{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:16px 0 8px}
+  input[type=text],select{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1px solid rgba(20,20,19,.3);border-radius:10px;background:var(--paper);color:var(--ink)}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .drop{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px dashed rgba(20,20,19,.3);border-radius:12px;padding:22px 16px;cursor:pointer;text-align:center;color:var(--muted);background:var(--bg);font-family:var(--sans);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .drop:hover,.drop.over{border-color:var(--clay);color:var(--ink)}
+  .drop:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+  .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .hint{font-size:15px;color:var(--muted);margin:8px 0 0}
+  input[type=range]{width:100%;accent-color:var(--clay)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--sans);font-size:15px;letter-spacing:.04em;padding:15px 18px;border-radius:10px;border:0;cursor:pointer;width:100%;text-decoration:none}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .done{display:none;margin-top:14px;font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .done.show{display:block}
+  .done a{color:var(--ink);font-family:var(--sans);font-size:13px}
+  .done a.btn{color:var(--paper)}
+  .tags{font-size:15px;color:var(--muted);margin:12px 0 0}
+  .tags strong,.done strong{font-family:var(--sans);font-weight:600;color:var(--ink)}
+  canvas{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 18px 50px rgba(20,20,19,.16);touch-action:manipulation;background:var(--clay)}
+  canvas.draggable{cursor:grab}canvas.dragging{cursor:grabbing}
+  .privacy{font-size:15px;color:var(--muted);margin-top:14px;text-align:center}
+  .winner-only[hidden]{display:none}
+  footer{margin-top:48px;font-size:13px;color:var(--muted);text-align:center}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logos" id="logos" aria-label="Claude, Karumi, Prosper AI and Nova"></div>
+
+  <p class="terminal mono"><b>&gt;</b> 48 HOURS · BUILT_<span class="cursor"></span></p>
+  <h1>You built it. Now show the world.</h1>
+  <p class="lede">Make your card from the Claude Community × Nova Hackathon: Reinventing Networking in the AI Era, at the Nova House in Madrid. Pick your photo from the weekend, add your team and your project, and post it on LinkedIn.</p>
+
+  <div class="choose" role="group" aria-label="Choose your card">
+    <button class="choice" type="button" id="modeWin" aria-pressed="false">I won<small>For the winning teams</small></button>
+    <button class="choice" type="button" id="modeBuilt" aria-pressed="true">I built at the hackathon<small>For every builder who was there</small></button>
+  </div>
+
+  <div class="grid">
+    <div class="card form">
+      <div class="block">
+        <p class="step">Step 01</p>
+        <h2>Add a photo from the weekend</h2>
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="image/*" aria-label="Upload a photo from the hackathon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+          <span id="dropText">Tap or drop a photo here</span>
+        </label>
+        <p class="hint">Your team at work, the demo, the room: any moment from the hackathon. Drag the photo on the card to reposition it.</p>
+        <label for="zoom">Zoom</label>
+        <input type="range" id="zoom" min="1" max="3" step="0.01" value="1">
+      </div>
+
+      <div class="block">
+        <p class="step">Step 02</p>
+        <h2>Tell us what you built</h2>
+        <label for="name">Full name</label>
+        <input type="text" id="name" maxlength="40" placeholder="Your name" autocomplete="name">
+        <label for="team">Team</label>
+        <input type="text" id="team" maxlength="36" placeholder="Team name">
+        <label for="project">Project</label>
+        <input type="text" id="project" maxlength="40" placeholder="Project name">
+        <div class="winner-only" id="winBox" hidden>
+          <label for="award">Award</label>
+          <select id="award">
+            <option value="1ST PLACE">1st place</option>
+            <option value="2ND PLACE">2nd place</option>
+            <option value="3RD PLACE">3rd place</option>
+            <option value="custom">Special award</option>
+          </select>
+          <div id="customBox" hidden>
+            <label for="custom">Award name</label>
+            <input type="text" id="custom" maxlength="32" placeholder="Best use of the dataset">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview">
+      <canvas id="card" width="1080" height="1350" aria-label="Card preview"></canvas>
+      <p class="privacy">Your photo never leaves your device. The card is created right here in your browser.</p>
+    </div>
+
+    <div class="card post">
+      <div class="block">
+        <p class="step">Step 03</p>
+        <h2>Download and post</h2>
+        <button class="btn primary" id="download" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+          Download and post on LinkedIn
+        </button>
+        <p class="tags">Don't forget to tag <strong>Nova</strong> and <strong>Claude Community Madrid</strong>, and your teammates.</p>
+        <div class="done" id="done" role="status">
+          <strong>Your card is downloaded.</strong> LinkedIn just opened in a new tab. In the post box, click the image icon 🖼️ and pick <strong id="doneFile">your card</strong> from your Downloads folder. Then tell people what you built in 48 hours.
+          <br><a href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">LinkedIn didn't open? Open it here</a>
+        </div>
+        <div class="done" id="doneMobile" role="status">
+          <strong>Saved your card?</strong> Now open LinkedIn, start a post, tap the photo icon and pick your card from your photos.
+          <a class="btn primary" style="margin-top:12px" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">Open LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="mono">A Claude Community event, hosted by Nova. Sponsored by Karumi and Prosper AI.</footer>
+</div>
+
+<script>
+(() => {
+  const W = 1080, H = 1350;
+  const C = { clay:'#D97757', cream:'#FAF9F5', white:'#FAF9F5', ink:'#141413', slot:'#CFC6BC' };
+  const SERIF = '"Anthropic Serif Display", Georgia, serif';
+  const SANS = '"Anthropic Sans Display", system-ui, sans-serif';
+  const MONO = '"IBM Plex Mono", ui-monospace, monospace';
+  const LINKEDIN = 'https://www.linkedin.com/feed/?shareActive=true';
+  const EV = { title:'Claude Community × Nova Hackathon', theme:'Reinventing Networking in the AI Era', where:'Nova House, Madrid · Dec 11-13, 2026' };
+  // Logo row, heights matched by eye so the lettering looks the same size (same values as the Edition 02 kit)
+  const LH = { claude:52, karumi:42, prosper:62, nova:66 }, LOGO_SCALE = 0.82, LOGO_GAP = 54;
+  const PHOTO = { x:0, y:0, w:W, h:720 }; // full-bleed event photo on top
+
+  const NOVA_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="369" height="112" viewBox="0 0 369 112" fill="#141413"><path fill-rule="evenodd" d="M195.098 55.9614C195.098 38.5557 206.473 26.3186 222.863 26.3186C239.242 26.3186 250.706 38.5557 250.706 55.9614C250.706 73.3672 239.175 85.5932 222.786 85.5932C206.396 85.5932 195.098 73.3672 195.098 55.9614ZM205.612 55.9614C205.612 68.2206 212.349 75.9516 222.863 75.9516C233.366 75.9516 240.114 68.2316 240.114 55.9614C240.114 43.6912 233.377 35.9603 222.863 35.9603C212.349 35.9603 205.612 43.7023 205.612 55.9614ZM139.191 27.3346L166.084 67.9554V27.3346H175.968V84.6544H166.084L139.114 44.0446V84.6544H129.229V27.3346H139.191ZM291.868 60.3459C290.763 63.2506 289.593 66.7847 288.179 71.7988C286.92 67.1713 285.826 63.8028 284.567 60.3459L272.021 27.3346H261.363L282.999 84.6544H293.348L314.685 27.3346H304.248L291.868 60.3459ZM337.955 27.3346H348.237L368.934 84.6544H358.342L353.715 71.4013H332.311L327.684 84.6544H317.258L337.955 27.3346ZM341.809 44.4422L335.304 62.9524H350.866L344.239 44.4422C343.742 43 343.351 41.5235 343.068 40.0245C342.737 41.5208 342.317 42.996 341.809 44.4422Z"/><path fill-rule="evenodd" d="M77.1001 43.1279C50.9362 47.5456 27.7543 63.0076 12.977 85.0961C7.32076 93.2795 2.94484 102.277 0 111.779C17.5714 35.9381 50.3729 0 50.3729 0C50.3729 0 63.2064 14.0594 77.1001 43.1279ZM80.8441 52.7587L81.4626 52.6814C89.6966 71.823 96.1587 91.679 100.768 112C100.768 112 79.3421 90.486 54.0065 85.262C51.6085 84.7762 49.1374 84.7762 46.7394 85.262C21.8787 90.3866 0.795188 111.172 0 111.967C8.92534 94.6077 21.9701 79.701 37.9923 68.552C45.8549 63.227 54.4688 59.1062 63.5488 56.326C68.0653 54.969 72.6708 53.9283 77.332 53.2115C77.6848 53.1649 78.0366 53.1153 78.3883 53.0658C79.2036 52.9508 80.0185 52.8359 80.8441 52.7587Z"/></svg>`;
+
+  const $ = id => document.getElementById(id);
+  const canvas = $('card'), ctx = canvas.getContext('2d');
+  const state = { mode:'built', photo:null, zoom:1, ox:0, oy:0, name:'', team:'', project:'', award:'1ST PLACE', custom:'' };
+  let ROW_CLAY = [], ROW_CREAM = []; // logo rows for the terracotta card (built) and the cream card (winner)
+
+  const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  function trim(c) {
+    const x = c.getContext('2d'), { width: w, height: h } = c, p = x.getImageData(0, 0, w, h).data;
+    let x0 = w, y0 = h, x1 = 0, y1 = 0;
+    for (let i = 3; i < p.length; i += 4) if (p[i] > 10) { const n = (i - 3) / 4, px = n % w, py = (n / w) | 0; if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py; }
+    const out = mk(x1 - x0 + 1, y1 - y0 + 1); out.getContext('2d').drawImage(c, x0, y0, out.width, out.height, 0, 0, out.width, out.height); return out;
+  }
+  function recolor(img, inkHex, accentHex) {
+    const c = mk(img.naturalWidth, img.naturalHeight), x = c.getContext('2d'); x.drawImage(img, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height), p = d.data, ink = hex(inkHex), acc = accentHex ? hex(accentHex) : null;
+    for (let i = 0; i < p.length; i += 4) {
+      const r = p[i], g = p[i + 1], b = p[i + 2], a0 = p[i + 3] / 255; let col = ink, a;
+      if (acc && r - b > 40) { col = acc; a = Math.min(1, (r - b) / 125) * a0; } else a = (1 - (0.299 * r + 0.587 * g + 0.114 * b) / 255) * a0;
+      p[i] = col[0]; p[i + 1] = col[1]; p[i + 2] = col[2]; p[i + 3] = Math.round(a * 255);
+    }
+    x.putImageData(d, 0, 0); return trim(c);
+  }
+  function solid(img, scale, colHex) {
+    const c = mk(img.naturalWidth * scale, img.naturalHeight * scale), x = c.getContext('2d');
+    x.drawImage(img, 0, 0, c.width, c.height); x.globalCompositeOperation = 'source-in'; x.fillStyle = colHex; x.fillRect(0, 0, c.width, c.height); return trim(c);
+  }
+  function fitFont(text, weight, max, min, family, maxW) {
+    let size = max; ctx.font = `${weight} ${size}px ${family}`;
+    while (ctx.measureText(text).width > maxW && size > min) { size -= 2; ctx.font = `${weight} ${size}px ${family}`; }
+    return size;
+  }
+  function spaced(text, x, y, sp) { if ('letterSpacing' in ctx) { ctx.letterSpacing = sp + 'px'; ctx.fillText(text, x, y); ctx.letterSpacing = '0px'; } else ctx.fillText(text, x, y); }
+  function pill(text, x, y, bg, fg, size = 26) {
+    ctx.font = `600 ${size}px ${SANS}`; const t = text.toUpperCase(), w = ctx.measureText(t).width + size * 2 + t.length * 4, h = size * 2.1;
+    ctx.save(); ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(x, y - h * 0.68, w, h, h / 2); ctx.fill();
+    ctx.fillStyle = fg; ctx.textAlign = 'left'; spaced(t, x + size, y, 4); ctx.restore(); return w;
+  }
+  function logoRow(row, cx, cy) {
+    const s = row.map(([l, h]) => ({ l, h: h * LOGO_SCALE, w: h * LOGO_SCALE * l.width / l.height }));
+    let x = cx - (s.reduce((a, v) => a + v.w, 0) + LOGO_GAP * (s.length - 1)) / 2;
+    s.forEach(v => { ctx.drawImage(v.l, x, cy - v.h / 2, v.w, v.h); x += v.w + LOGO_GAP; });
+  }
+
+  const coverScale = im => Math.max(PHOTO.w / im.width, PHOTO.h / im.height) * state.zoom;
+  function clampOffsets() {
+    const im = state.photo; if (!im) return; const s = coverScale(im);
+    const mx = (im.width * s - PHOTO.w) / 2, my = (im.height * s - PHOTO.h) / 2;
+    state.ox = Math.max(-mx, Math.min(mx, state.ox)); state.oy = Math.max(-my, Math.min(my, state.oy));
+  }
+  function drawPhoto(win) {
+    ctx.save(); ctx.beginPath(); ctx.rect(PHOTO.x, PHOTO.y, PHOTO.w, PHOTO.h); ctx.clip();
+    ctx.fillStyle = win ? '#E9DFD6' : '#C9BFB4'; ctx.fillRect(PHOTO.x, PHOTO.y, PHOTO.w, PHOTO.h);
+    const im = state.photo;
+    if (im) { const s = coverScale(im), dw = im.width * s, dh = im.height * s; ctx.drawImage(im, PHOTO.x + PHOTO.w / 2 - dw / 2 + state.ox, PHOTO.y + PHOTO.h / 2 - dh / 2 + state.oy, dw, dh); }
+    else { ctx.fillStyle = 'rgba(20,20,19,.45)'; ctx.font = `600 26px ${SANS}`; ctx.textAlign = 'center'; spaced('YOUR PHOTO FROM THE WEEKEND', W / 2, PHOTO.h / 2 + 8, 4); }
+    ctx.restore();
+  }
+
+  function draw() {
+    const win = state.mode === 'win';
+    const bg = win ? C.cream : C.clay, nameCol = win ? C.ink : C.white, accent = win ? C.clay : C.ink;
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); ctx.textBaseline = 'alphabetic';
+    drawPhoto(win);
+    // logo strip over the top of the photo, on a band so it always reads
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, 150);
+    const row = win ? ROW_CREAM : ROW_CLAY; if (row.length) logoRow(row, W / 2, 78);
+
+    // label: the award for winners, "I built at" for everyone else
+    const label = win ? (state.award === 'custom' ? (state.custom.trim() || 'Special award') : state.award) : 'I built at the hackathon';
+    let y = PHOTO.h + 92;
+    if (win) { pill('Winner', 80, y, C.clay, C.cream); pill(label, 80 + ctx.measureText('').width + pillW('Winner') + 14, y, C.ink, C.cream); }
+    else pill(label, 80, y, C.ink, C.cream);
+
+    // name
+    const name = state.name.trim() || 'Your Name';
+    const ns = fitFont(name, 400, 92, 48, SERIF, W - 160); ctx.fillStyle = nameCol; ctx.textAlign = 'left'; ctx.font = `400 ${ns}px ${SERIF}`; ctx.fillText(name, 76, y + 116);
+    // team and project
+    const team = state.team.trim() || 'Team name', project = state.project.trim() || 'Project name';
+    ctx.fillStyle = C.ink; const ts = fitFont(`${team}  ·  ${project}`, 500, 34, 22, SANS, W - 160); ctx.font = `500 ${ts}px ${SANS}`; ctx.fillText(`${team}  ·  ${project}`, 80, y + 176);
+    ctx.fillStyle = accent; ctx.font = `500 26px ${MONO}`; ctx.fillText('> EDITION 02 · REINVENTING NETWORKING_', 80, y + 236);
+
+    // footer: event name (Community always present) and where/when
+    ctx.fillStyle = win ? C.clay : C.ink; ctx.fillRect(80, H - 128, W - 160, 2);
+    ctx.fillStyle = C.ink; ctx.font = `600 22px ${SANS}`; ctx.textAlign = 'left'; spaced(EV.title.toUpperCase(), 80, H - 80, 4);
+    ctx.font = `500 26px ${SANS}`; ctx.fillText(EV.where, 80, H - 44);
+  }
+  function pillW(text, size = 26) { ctx.font = `600 ${size}px ${SANS}`; const t = text.toUpperCase(); return ctx.measureText(t).width + size * 2 + t.length * 4; }
+
+  function prepPhoto(im) { // black and white, downscaled for speed
+    const max = 2000, s = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
+    const c = mk(Math.round(im.naturalWidth * s), Math.round(im.naturalHeight * s)), x = c.getContext('2d'); x.drawImage(im, 0, 0, c.width, c.height);
+    const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+    for (let i = 0; i < p.length; i += 4) p[i] = p[i + 1] = p[i + 2] = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2];
+    x.putImageData(d, 0, 0); return c;
+  }
+  function loadFile(file) {
+    if (!file || !file.type.startsWith('image/')) return;
+    const url = URL.createObjectURL(file);
+    loadImg(url).then(im => { state.photo = prepPhoto(im); URL.revokeObjectURL(url); state.zoom = 1; state.ox = 0; state.oy = 0; $('zoom').value = 1;
+      $('dropText').textContent = 'Photo added · tap to change'; canvas.classList.add('draggable'); draw(); })
+      .catch(() => { $('dropText').textContent = "That file didn't work. Try a JPG or PNG."; });
+  }
+
+  function setMode(m) {
+    state.mode = m; $('modeWin').setAttribute('aria-pressed', m === 'win'); $('modeBuilt').setAttribute('aria-pressed', m === 'built');
+    $('winBox').hidden = m !== 'win'; draw();
+  }
+  $('modeWin').addEventListener('click', () => setMode('win'));
+  $('modeBuilt').addEventListener('click', () => setMode('built'));
+  if (location.hash === '#winner') setMode('win');
+
+  $('file').addEventListener('change', e => loadFile(e.target.files[0]));
+  const drop = $('drop');
+  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => loadFile(e.dataTransfer.files[0]));
+  $('zoom').addEventListener('input', e => { state.zoom = +e.target.value; clampOffsets(); draw(); });
+  ['name', 'team', 'project', 'custom'].forEach(id => $(id).addEventListener('input', e => { state[id] = e.target.value; draw(); }));
+  $('award').addEventListener('change', e => { state.award = e.target.value; $('customBox').hidden = e.target.value !== 'custom'; draw(); });
+
+  let drag = null;
+  const toCanvas = e => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+  canvas.addEventListener('pointerdown', e => { if (!state.photo || e.pointerType !== 'mouse') return; drag = { p: toCanvas(e), ox: state.ox, oy: state.oy }; canvas.setPointerCapture(e.pointerId); canvas.classList.add('dragging'); });
+  canvas.addEventListener('pointermove', e => { if (!drag) return; const p = toCanvas(e); state.ox = drag.ox + (p.x - drag.p.x); state.oy = drag.oy + (p.y - drag.p.y); clampOffsets(); draw(); });
+  const end = () => { drag = null; canvas.classList.remove('dragging'); };
+  canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+  const onPhoto = p => p.y > 150 && p.y < PHOTO.h;
+  canvas.addEventListener('touchstart', e => { if (!state.photo || e.touches.length !== 1) return; const p = toCanvas(e.touches[0]); if (!onPhoto(p)) return; e.preventDefault(); drag = { p, ox: state.ox, oy: state.oy }; }, { passive: false });
+  canvas.addEventListener('touchmove', e => { if (!drag) return; e.preventDefault(); const p = toCanvas(e.touches[0]); state.ox = drag.ox + (p.x - drag.p.x); state.oy = drag.oy + (p.y - drag.p.y); clampOffsets(); draw(); }, { passive: false });
+  canvas.addEventListener('touchend', end); canvas.addEventListener('touchcancel', end);
+
+  function fileName() {
+    const slug = (state.name.trim() || 'builder').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return `claude-community-hackathon-${state.mode === 'win' ? 'winner' : 'built'}-${slug}.png`;
+  }
+  $('download').addEventListener('click', () => {
+    draw();
+    const dataUrl = canvas.toDataURL('image/png'), bin = atob(dataUrl.split(',')[1]), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const file = new File([bytes], fileName(), { type: 'image/png' });
+    const touch = matchMedia('(pointer: coarse)').matches;
+    if (touch && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file] }).catch(() => {}).finally(() => { $('doneMobile').classList.add('show'); $('doneMobile').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+      return;
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000); window.open(LINKEDIN, '_blank', 'noopener');
+    $('doneFile').textContent = file.name; $('done').classList.add('show');
+  });
+
+  draw();
+  const fonts = [`400 92px ${SERIF}`, `600 26px ${SANS}`, `500 34px ${SANS}`, `500 26px ${MONO}`].map(f => document.fonts.load(f));
+  Promise.all([loadImg('../assets/claude-wordmark.png'), loadImg('../assets/karumi.svg'), loadImg('../assets/prosper.svg'),
+    loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(NOVA_SVG)), ...fonts])
+  .then(([claude, karumi, prosper, nova]) => {
+    const k = solid(karumi, 12, C.ink), p = solid(prosper, 10, C.ink), n = solid(nova, 4, C.ink);
+    ROW_CLAY = [[recolor(claude, C.ink, C.white), LH.claude], [k, LH.karumi], [p, LH.prosper], [n, LH.nova]];   // on terracotta: cream spark
+    ROW_CREAM = [[recolor(claude, C.ink, C.clay), LH.claude], [k, LH.karumi], [p, LH.prosper], [n, LH.nova]];   // on cream: orange spark
+    [[ROW_CREAM[0][0], 'Claude', LH.claude], [k, 'Karumi', LH.karumi], [p, 'Prosper AI', LH.prosper], [n, 'Nova', LH.nova]].forEach(([c, alt, h]) => {
+      const img = new Image(); img.src = c.toDataURL(); img.style.height = (h * 0.55) + 'px'; img.alt = alt; $('logos').appendChild(img);
+    });
+    draw();
+  }).catch(err => { console.error(err); draw(); });
+})();
+</script>
+</body>
+</html>
