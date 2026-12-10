@@ -84,31 +84,31 @@
 
   <p class="terminal mono"><b>&gt;</b> 48 HOURS · BUILT_<span class="cursor"></span></p>
   <h1>You built it. Now show the world.</h1>
-  <p class="lede">Make your card from the Claude Community × Nova Hackathon: Reinventing Networking in the AI Era, at the Nova House in Madrid. Pick your photo from the weekend, add your team and your project, and post it on LinkedIn.</p>
+  <p class="lede">Make your card from the weekend and post it on LinkedIn.</p>
 
   <div class="choose" role="group" aria-label="Choose your card">
-    <button class="choice" type="button" id="modeWin" aria-pressed="false">I won<small>For the winning teams</small></button>
-    <button class="choice" type="button" id="modeBuilt" aria-pressed="true">I built at the hackathon<small>For every builder who was there</small></button>
+    <button class="choice" type="button" id="modeWin" aria-pressed="false">I won</button>
+    <button class="choice" type="button" id="modeBuilt" aria-pressed="true">I was part of it</button>
   </div>
 
   <div class="grid">
     <div class="card form">
       <div class="block">
         <p class="step">Step 01</p>
-        <h2>Add a photo from the weekend</h2>
+        <h2>Add a photo</h2>
         <label class="drop" id="drop">
           <input type="file" id="file" accept="image/*" aria-label="Upload a photo from the hackathon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
           <span id="dropText">Tap or drop a photo here</span>
         </label>
-        <p class="hint">Your team at work, the demo, the room: any moment from the hackathon. Drag the photo on the card to reposition it.</p>
+        <p class="hint">Any moment from the weekend. Drag it on the card to move it.</p>
         <label for="zoom">Zoom</label>
         <input type="range" id="zoom" min="1" max="3" step="0.01" value="1">
       </div>
 
       <div class="block">
         <p class="step">Step 02</p>
-        <h2>Tell us what you built</h2>
+        <h2>Add your details</h2>
         <label for="name">Full name</label>
         <input type="text" id="name" maxlength="40" placeholder="Your name" autocomplete="name">
         <label for="team">Team</label>
@@ -133,7 +133,7 @@
 
     <div class="preview">
       <canvas id="card" width="1080" height="1350" aria-label="Card preview"></canvas>
-      <p class="privacy">Your photo never leaves your device. The card is created right here in your browser.</p>
+      <p class="privacy">Your photo stays on your device.</p>
     </div>
 
     <div class="card post">
@@ -144,13 +144,13 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
           Download and post on LinkedIn
         </button>
-        <p class="tags">Don't forget to tag <strong>Nova</strong> and <strong>Claude Community Madrid</strong>, and your teammates.</p>
+        <p class="tags">Tag <strong>Nova</strong>, <strong>Claude Community Madrid</strong> and your team.</p>
         <div class="done" id="done" role="status">
-          <strong>Your card is downloaded.</strong> LinkedIn just opened in a new tab. In the post box, click the image icon 🖼️ and pick <strong id="doneFile">your card</strong> from your Downloads folder. Then tell people what you built in 48 hours.
+          <strong>Downloaded.</strong> In LinkedIn, click the image icon 🖼️ and pick <strong id="doneFile">your card</strong> from Downloads.
           <br><a href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">LinkedIn didn't open? Open it here</a>
         </div>
         <div class="done" id="doneMobile" role="status">
-          <strong>Saved your card?</strong> Now open LinkedIn, start a post, tap the photo icon and pick your card from your photos.
+          <strong>Saved?</strong> Open LinkedIn, start a post and add your card.
           <a class="btn primary" style="margin-top:12px" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">Open LinkedIn</a>
         </div>
       </div>
@@ -256,7 +256,6 @@
     // team and project
     const team = state.team.trim() || 'Team name', project = state.project.trim() || 'Project name';
     ctx.fillStyle = C.ink; const ts = fitFont(`${team}  ·  ${project}`, 500, 34, 22, SANS, W - 160); ctx.font = `500 ${ts}px ${SANS}`; ctx.fillText(`${team}  ·  ${project}`, 80, y + 176);
-    ctx.fillStyle = accent; ctx.font = `500 26px ${MONO}`; ctx.fillText('> EDITION 02 · REINVENTING NETWORKING_', 80, y + 236);
 
     // footer: event name (Community always present) and where/when
     ctx.fillStyle = win ? C.clay : C.ink; ctx.fillRect(80, H - 128, W - 160, 2);
